@@ -1,0 +1,77 @@
+#Grade Analyzer
+#Ryan Chea 
+'''
+This is an intractable grade analyzer that parses through a .txt file analyzing grades with the file containing a course name and followed by a grade percentage.
+The program will put the percentages in a list, and another list; sorting the grades from least to greatest. The program will also take the average of grades by taking the sum of the grades and dividing them by the amount of grades.
+Another function is converting the grade percentages into letter grades, an example being if a grade is above 80 it will return the letter grade 'A'.
+The user will be able to interact with the program as it asks whether or not the user would like to see their grades in formatted way. 
+'''
+
+grades = [] #establishes a list of grades, using lists because it allows for repeats
+def grade_list(): #a function that goes through the file, and adds the grades into a list
+    with open("C:/Users/madeb/Downloads/cps109final/grades.txt", "r", encoding= 'utf-8') as G_File: #allows for the input of a file, "r" means read, 'utf-8' turns the file into readable text
+        for i in G_File: 
+            if ':' in i: #if i contains a colon             
+                pc = i.split(':') #split the lines by the colon
+                grades.append(float(pc[1])) #add the number to the list, starts at [1] because it takes the text after the colon
+    return grades #returns the list including the grades
+
+def grades_average(): #function that determines the average grade based on the given grades
+    SumG = 0 # establishes a total that can be added to
+    for i in grades: #as i goes through the list of grades
+        SumG += i #add the current element i
+    average = SumG / len(grades) # the average is the sum of the grades divided by the amount of grades in the list (length)
+    return average 
+
+def grade_to_letter(GPct):  #function that determines the letter grade through the value of GPct (percent), example : if GPct is more than 80 but less than 100, it will return 'A'; this function was influenced by a lab question
+    if GPct > 100 or GPct < 0: #if GPct is either more than 100 or less than 0, it is an invalid input
+        return "not valid"
+    if 100 >= GPct >= 80:
+         return "A"
+    elif 79 >= GPct >= 70:
+         return "B"
+    elif 69 >= GPct >= 60:
+         return "C"
+    elif 59 >= GPct >= 50:
+        return "D"
+    elif 50 > GPct:
+        return "F"
+
+def advice(): #function that gives the user advice based on the average
+    avg = grades_average()
+    if avg > 80: 
+        return "relax"
+    elif 60 <= avg < 80:
+        return "study more"
+    elif 59 >= avg >= 50:
+        return "REALLY study more"
+    else:
+        return "don't do anything but study"
+    
+def letter_conversion():
+    letterGrades = [] #establishes a list of letters
+    for i in grades: #as i goes through the list of grades
+        letterGrades.append(grade_to_letter(i)) #add the letter grade to the list
+    return letterGrades 
+
+def grade_sort(): #function that sorts the grades in a list from lowest to highest
+    sortLH = sorted(grades) #the sorted function makes a new list containing the elemements from grades; sortLH = sorted low to high
+    return sortLH
+
+print("would you like to see your grades in a nicely formatted way") #asks user if they would like to see their grades in a formatted way
+ans = input("y or n") #asks for an input or either Y (yes) or N (no)
+while ans.lower() != "y" and ans.lower() != "n": #while the answer is neither Y or N, it will tell the user that it is not a valid input and will prompt the user to try again
+    print("this is not a valid input") 
+    ans = input("Y or N") 
+
+if ans.lower() == 'y': 
+    print(grade_list()) #print the grade list
+    print("here it is sorted")
+    print(grade_sort()) #print the sorted list
+    print(f"your average is {grades_average()}") #print the average of the grades
+    print(f"your highest grade is {max(grades)}") #print the highest grade
+    print(f"your lowest grade is {min(grades)}") #print the smallest grade
+    print(f"your grades in the form of letters are {letter_conversion()}") #print the grades in the forms of letters
+    print(f"since your average is {grades_average()}, I recommend you {advice()}") #gives the user advice based on the users average
+elif ans.lower() == 'n':
+    print("goodbye") 
